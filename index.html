@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A complete beginner-friendly trading education platform covering stock markets, trading strategies, technical analysis, risk management and investing.">
+<title>TradeAcademy | Complete Trading Education</title>
+
+<style>
+:root {
+  --primary: #10243a;
+  --secondary: #173b5e;
+  --accent: #d6a84f;
+  --light: #f4f7fb;
+  --white: #ffffff;
+  --text: #263445;
+  --muted: #697789;
+  --green: #16845b;
+  --red: #d84b4b;
+  --border: #e1e7ef;
+  --shadow: 0 10px 35px rgba(16,36,58,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+section {
+  padding: 75px 0;
+  scroll-margin-top: 80px;
+}
+
+.section-title {
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 750px;
+  margin-bottom: 35px;
+}
+
+.tag {
+  display: inline-block;
+  background: #fff4d9;
+  color: #805b16;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+/* HEADER */
+
+header {
+  background: var(--primary);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #dbe4ef;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg, #10243a, #1d496d);
+  color: white;
+  padding: 90px 0;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: #d6e0ec;
+  max-width: 570px;
+  margin-bottom: 25px;
+}
+
+.hero img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--primary);
+  padding: 12px 23px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+/* COMMON CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 17px;
+}
+
+.icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+/* INTRO */
+
+.intro {
+  background: white;
+}
+
+.intro-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.intro-box img {
+  height: 340px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* TABLES */
+
+.table-wrap {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: var(--primary);
+  color: white;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* DARK SECTION */
+
+.dark-section {
+  background: var(--primary);
+  color: white;
+}
+
+.dark-section .section-title {
+  color: white;
+}
+
+.dark-section .section-description {
+  color: #c4d0de;
+}
+
+.dark-section .card {
+  background: #193650;
+  border-color: #294861;
+}
+
+.dark-section .card h3 {
+  color: white;
+}
+
+.dark-section .card p {
+  color: #c4d0de;
+}
+
+/* EXAMPLES */
+
+.example {
+  background: #eaf3ff;
+  padding: 20px;
+  border-left: 4px solid #3479bd;
+  border-radius: 7px;
+  margin: 18px 0;
+}
+
+.profit {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.loss {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.note {
+  background: #fff6df;
+  border-left: 4px solid var(--accent);
+  padding: 18px;
+  border-radius: 7px;
+  margin: 20px 0;
+}
+
+/* RISK */
+
+.risk-box {
+  border-left: 4px solid var(--red);
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow);
+}
+
+/* IMAGE BANNER */
+
+.image-banner {
+  height: 280px;
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(16,36,58,.55),rgba(16,36,58,.75)),
+    url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1400&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+/* GLOSSARY */
+
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.glossary-item {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.glossary-item strong {
+  color: var(--secondary);
+}
+
+/* FOOTER */
+
+footer {
+  background: #0a1929;
+  color: white;
+  padding: 45px 0;
+  text-align: center;
+}
+
+footer p {
+  color: #aebdce;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+footer a {
+  color: var(--accent);
+}
+
+@media(max-width: 850px) {
+  .hero-content,
+  .intro-box {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav {
+    padding-bottom: 15px;
+  }
+}
+
+@media(max-width: 560px) {
+  section {
+    padding: 55px 0;
+  }
+
+  .grid,
+  .glossary {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  .hero img {
+    height: 230px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .navbar {
+    padding-top: 15px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">ABRARI<span> TRADE</span></a>
+
+    <nav aria-label="Main navigation">
+      <!--<a href="#basics">Basics</a>-->
+      <a href="#markets">Markets</a>
+      <a href="#styles">Styles</a>
+      <a href="#instruments">Products</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#risk">Risk</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- INTRO -->
+
+<section class="intro">
+  <div class="container intro-box">
+
+    <div>
+      <span class="tag">INTRODUCTION</span>
+      <h2 class="section-title">What is Trading?</h2>
+
+      <p>
+        Trading is the activity of buying and selling financial
+        instruments with the objective of benefiting from changes
+        in their market prices.
+      </p>
+
+      <p>
+        Traders study price movements, market conditions, volume,
+        company information and risk before making decisions.
+      </p>
+
+      <p>
+        Trading can produce profits, but it can also result in
+        financial losses. No strategy guarantees success.
+      </p>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85"
+      alt="Financial data and analytics dashboard">
+  </div>
+</section>
+
+<!-- BASICS -->
+
+<section id="basics">
+  <div class="container">
+
+    <span class="tag">MODULE 01</span>
+    <h2 class="section-title">Stock Market Fundamentals</h2>
+
+    <p class="section-description">
+      Understand the basic structure of financial markets before
+      learning how to trade.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">📈</div>
+        <h3>Stock Market</h3>
+        <p>
+          A marketplace where investors buy and sell shares of
+          publicly listed companies.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🏢</div>
+        <h3>Stock Exchange</h3>
+        <p>
+          An organised marketplace where securities are traded.
+          Examples: NSE and BSE in India.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">👤</div>
+        <h3>Shareholder</h3>
+        <p>
+          A person or institution that owns shares in a company.
+          A shareholder has an ownership interest.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">💳</div>
+        <h3>Demat Account</h3>
+        <p>
+          An electronic account used to hold securities in
+          dematerialised form.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📱</div>
+        <h3>Trading Account</h3>
+        <p>
+          An account with a broker used to place buy and sell
+          orders in the market.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🏦</div>
+        <h3>Broker</h3>
+        <p>
+          A registered intermediary that provides access to
+          stock exchanges and trading services.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <strong>Remember:</strong>
+      A Demat account holds securities. A Trading account
+      facilitates transactions. They serve different purposes.
+    </div>
+
+  </div>
+</section>
+
+<!-- MARKETS -->
+
+<section class="dark-section" id="markets">
+  <div class="container">
+
+    <span class="tag">MODULE 02</span>
+    <h2 class="section-title">Different Financial Markets</h2>
+
+    <p class="section-description">
+      Financial markets are grouped according to the assets
+      and instruments being traded.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=700&q=80"
+          alt="Stock market trading chart">
+        <h3>Equity Market</h3>
+        <p>
+          Buying and selling shares of companies such as
+          Reliance, Infosys and TCS.
+        </p>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=700&q=80"
+          alt="Gold bullion">
+        <h3>Commodity Market</h3>
+        <p>
+          Trading commodities such as gold, silver, crude oil,
+          natural gas and agricultural products.
+        </p>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=700&q=80"
+          alt="Currency notes">
+        <h3>Forex Market</h3>
+        <p>
+          A market where currencies are exchanged in pairs,
+          such as EUR/USD and USD/JPY.
+        </p>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=700&q=80"
+          alt="Cryptocurrency visual">
+        <h3>Cryptocurrency Market</h3>
+        <p>
+          A market for digital assets such as Bitcoin
+          and Ethereum.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📄</div>
+        <h3>Bond Market</h3>
+        <p>
+          A market for debt securities issued by governments,
+          companies and other institutions.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📊</div>
+        <h3>Index Market</h3>
+        <p>
+          A market reference that measures a group of securities.
+          Examples: Nifty 50 and Sensex.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRADING STYLES -->
+
+<section id="styles">
+  <div class="container">
+
+    <span class="tag">MODULE 03</span>
+    <h2 class="section-title">Trading Styles & Time Horizons</h2>
+
+    <p class="section-description">
+      Trading styles are classified mainly by how long a position
+      is held. They are not limited to the equity market.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Trading Style</th>
+            <th>Holding Period</th>
+            <th>Basic Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Scalping</td>
+            <td>Seconds to minutes</td>
+            <td>Frequent trades targeting small price movements.</td>
+          </tr>
+
+          <tr>
+            <td>Intraday Trading</td>
+            <td>Same trading day</td>
+            <td>Positions are opened and closed within the day.</td>
+          </tr>
+
+          <tr>
+            <td>Swing Trading</td>
+            <td>Days to weeks</td>
+            <td>Attempts to capture short-term market swings.</td>
+          </tr>
+
+          <tr>
+            <td>Positional Trading</td>
+            <td>Weeks to months</td>
+            <td>Holds positions based on broader price movements.</td>
+          </tr>
+
+          <tr>
+            <td>Long-Term Investing</td>
+            <td>Years</td>
+            <td>Holds assets over a longer investment horizon.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      Long-term investing is generally an investment approach,
+      rather than a short-term trading style.
+    </div>
+
+  </div>
+</section>
+
+<!-- INSTRUMENTS -->
+
+<section class="intro" id="instruments">
+  <div class="container">
+
+    <span class="tag">MODULE 04</span>
+    <h2 class="section-title">Trading Instruments</h2>
+
+    <p class="section-description">
+      An instrument is the financial product or contract
+      that you buy or sell.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Shares</h3>
+        <p>
+          Units of ownership in a company. Shareholders may
+          benefit from price appreciation and dividends.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>ETF</h3>
+        <p>
+          Exchange-Traded Fund. A fund whose units trade on
+          an exchange, often tracking an index or asset.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Mutual Funds</h3>
+        <p>
+          Investment funds that pool money from investors
+          and invest according to a stated objective.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>IPO</h3>
+        <p>
+          Initial Public Offering. The first public issue
+          of shares by a company.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Futures</h3>
+        <p>
+          Standardised contracts that create an obligation
+          to transact under specified future terms.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Options</h3>
+        <p>
+          Contracts giving the buyer a right, but not an
+          obligation, to buy or sell under specified terms.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Forwards</h3>
+        <p>
+          Privately negotiated contracts for a transaction
+          at a future date under agreed terms.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Swaps</h3>
+        <p>
+          Contracts involving the exchange of cash flows
+          according to agreed conditions.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>CFDs</h3>
+        <p>
+          Contracts for Difference. Derivative contracts
+          based on price movements without direct ownership
+          of the underlying asset.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DERIVATIVES -->
+
+<section id="derivatives">
+  <div class="container">
+
+    <span class="tag">MODULE 05</span>
+    <h2 class="section-title">Understanding Derivatives</h2>
+
+    <p class="section-description">
+      A derivative is a financial contract whose value is
+      derived from an underlying asset or reference.
+    </p>
+
+    <div class="example">
+      <h3>Simple Example</h3>
+      <p>
+        Suppose a gold futures contract is linked to the price
+        of gold. If the gold price changes, the value of the
+        futures contract may also change.
+      </p>
+    </div>
+
+    <h3 style="margin:25px 0 15px">Main Types</h3>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Futures</h3>
+        <p>
+          A standardised exchange-traded contract with
+          obligations defined by its specifications.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Call Option</h3>
+        <p>
+          Gives the buyer the right to buy the underlying
+          asset at the specified strike price.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Put Option</h3>
+        <p>
+          Gives the buyer the right to sell the underlying
+          asset at the specified strike price.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="note">
+      Derivatives can involve leverage, complex pricing and
+      substantial losses. Understand contract specifications,
+      expiry, margin and settlement before trading.
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMODITIES -->
+
+<section class="dark-section">
+  <div class="container">
+
+    <span class="tag">MODULE 06</span>
+    <h2 class="section-title">Physical Commodities vs Derivatives</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=700&q=80"
+          alt="Physical gold bars">
+        <h3>Physical Commodity</h3>
+        <p>
+          Actual ownership of a commodity such as physical
+          gold, silver or another deliverable product.
+        </p>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=700&q=80"
+          alt="Commodity market price chart">
+        <h3>Commodity Derivative</h3>
+        <p>
+          A contract whose value depends on the price of a
+          commodity. Delivery and settlement depend on
+          the contract rules.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Spot Transaction</h3>
+        <p>
+          A transaction intended for immediate settlement,
+          subject to the market's settlement conventions.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL ANALYSIS -->
+
+<section id="analysis">
+  <div class="container">
+
+    <span class="tag">MODULE 07</span>
+    <h2 class="section-title">Technical Analysis</h2>
+
+    <p class="section-description">
+      Technical analysis studies historical price and volume
+      information to analyse market behaviour.
+    </p>
+
+    <img
+      src="https://images.unsplash.com/photo-1642543348745-03b1219733d9?auto=format&fit=crop&w=1200&q=85"
+      alt="Financial chart analysis"
+      style="width:100%;height:300px;object-fit:cover;border-radius:12px;margin-bottom:25px">
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Candlestick Charts</h3>
+        <p>
+          Charts that show open, high, low and close prices
+          for a selected time period.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Line Charts</h3>
+        <p>
+          Charts that connect selected price points,
+          commonly closing prices.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Bar Charts</h3>
+        <p>
+          Charts that display open, high, low and close
+          information using price bars.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Support</h3>
+        <p>
+          A price area where buying interest has historically
+          appeared.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Resistance</h3>
+        <p>
+          A price area where selling pressure has
+          historically appeared.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Trendlines</h3>
+        <p>
+          Lines drawn on charts to study the direction
+          of price movements.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- INDICATORS -->
+
+<section class="intro">
+  <div class="container">
+
+    <span class="tag">MODULE 08</span>
+    <h2 class="section-title">Technical Indicators</h2>
+
+    <p class="section-description">
+      Indicators are mathematical calculations based on
+      price, volume or other market data.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicator</th>
+            <th>Meaning</th>
+            <th>Common Use</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Moving Average</td>
+            <td>Average price over a selected period</td>
+            <td>Trend analysis</td>
+          </tr>
+
+          <tr>
+            <td>RSI</td>
+            <td>Relative Strength Index</td>
+            <td>Momentum analysis</td>
+          </tr>
+
+          <tr>
+            <td>MACD</td>
+            <td>Moving Average Convergence Divergence</td>
+            <td>Trend and momentum</td>
+          </tr>
+
+          <tr>
+            <td>Bollinger Bands</td>
+            <td>Volatility bands around a moving average</td>
+            <td>Volatility analysis</td>
+          </tr>
+
+          <tr>
+            <td>VWAP</td>
+            <td>Volume Weighted Average Price</td>
+            <td>Intraday price reference</td>
+          </tr>
+
+          <tr>
+            <td>ATR</td>
+            <td>Average True Range</td>
+            <td>Volatility measurement</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      Indicators are analytical tools, not guaranteed buy or
+      sell signals. Learn their limitations and avoid relying
+      on a single indicator.
+    </div>
+
+  </div>
+</section>
+
+<!-- FUNDAMENTAL ANALYSIS -->
+
+<section>
+  <div class="container">
+
+    <span class="tag">MODULE 09</span>
+    <h2 class="section-title">Fundamental Analysis</h2>
+
+    <p class="section-description">
+      Fundamental analysis studies a company's business,
+      financial condition and valuation.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Revenue</h3>
+        <p>
+          Money generated from a company's business activities
+          before expenses are deducted.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Net Profit</h3>
+        <p>
+          Profit remaining after expenses, interest and taxes.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>EPS</h3>
+        <p>
+          Earnings Per Share. A company's earnings allocated
+          to each outstanding share.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>P/E Ratio</h3>
+        <p>
+          Price-to-Earnings ratio. Compares share price
+          with earnings per share.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>ROE</h3>
+        <p>
+          Return on Equity. Measures profitability relative
+          to shareholders' equity.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Debt-to-Equity</h3>
+        <p>
+          A financial ratio comparing debt with shareholders'
+          equity.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORDER TYPES -->
+
+<section class="dark-section">
+  <div class="container">
+
+    <span class="tag">MODULE 10</span>
+    <h2 class="section-title">Stock Market Order Types</h2>
+
+    <p class="section-description">
+      An order is an instruction sent to a broker to buy
+      or sell a financial instrument.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order Type</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Market Order</td>
+            <td>Execute at the best available market price.</td>
+          </tr>
+
+          <tr>
+            <td>Limit Order</td>
+            <td>Execute only at your specified price or better.</td>
+          </tr>
+
+          <tr>
+            <td>Stop-Loss Order</td>
+            <td>Activates an exit order when the trigger is reached.</td>
+          </tr>
+
+          <tr>
+            <td>Stop-Limit Order</td>
+            <td>Activates a limit order after a trigger price.</td>
+          </tr>
+
+          <tr>
+            <td>GTT</td>
+            <td>Good Till Triggered, a broker-specific trigger feature.</td>
+          </tr>
+
+          <tr>
+            <td>AMO</td>
+            <td>After Market Order, submitted outside regular market hours.</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      A stop-loss order does not guarantee execution at the
+      exact price you select. Fast price movements and low
+      liquidity can affect execution.
+    </div>
+
+  </div>
+</section>
+
+<!-- PROFIT CALCULATION -->
+
+<section>
+  <div class="container">
+
+    <span class="tag">MODULE 11</span>
+    <h2 class="section-title">Profit & Loss Calculations</h2>
+
+    <p class="section-description">
+      Learn how to calculate returns before placing a trade.
+    </p>
+
+    <div class="example">
+      <h3>Example 1: Buying Shares</h3>
+
+      <p>Share price = ₹1,000</p>
+      <p>Quantity = 10</p>
+      <p>Investment = ₹10,000</p>
+      <p>New share price = ₹1,050</p>
+      <p>Sale value = ₹10,500</p>
+
+      <p class="profit">Profit = ₹500 (before costs and taxes)</p>
+    </div>
+
+    <div class="example">
+      <h3>Example 2: Percentage Growth</h3>
+
+      <p>Investment = ₹50,000</p>
+      <p>Growth = 2%</p>
+      <p>Profit = ₹50,000 × 0.02</p>
+
+      <p class="profit">Profit = ₹1,000</p>
+      <p>Total value = ₹51,000</p>
+    </div>
+
+    <div class="example">
+      <h3>Example 3: Percentage Loss</h3>
+
+      <p>Investment = ₹50,000</p>
+      <p>Decline = 5%</p>
+
+      <p class="loss">Loss = ₹2,500</p>
+      <p>Remaining value = ₹47,500</p>
+    </div>
+
+    <h3 style="margin-top:30px">Important Formulas</h3>
+
+    <div class="card">
+      <p><strong>Total Investment</strong> = Share Price × Quantity</p>
+      <p><strong>Profit</strong> = Selling Value − Buying Value</p>
+      <p><strong>Return %</strong> = (Profit ÷ Investment) × 100</p>
+      <p><strong>Loss %</strong> = (Loss ÷ Investment) × 100</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- RISK MANAGEMENT -->
+
+<section id="risk" class="intro">
+  <div class="container">
+
+    <span class="tag">MODULE 12</span>
+    <h2 class="section-title">Risk Management</h2>
+
+    <p class="section-description">
+      Risk management is a core part of trading. It helps
+      traders plan how much they can afford to lose.
+    </p>
+
+    <div class="risk-box">
+      <h3>Position Sizing</h3>
+      <p>
+        Decide the quantity based on your entry price,
+        stop-loss level and maximum acceptable loss.
+      </p>
+    </div>
+
+    <div class="risk-box">
+      <h3>Stop Loss</h3>
+      <p>
+        A predefined exit level designed to limit potential
+        loss. Actual execution can differ from the intended price.
+      </p>
+    </div>
+
+    <div class="risk-box">
+      <h3>Diversification</h3>
+      <p>
+        Avoid concentrating all your money in a single
+        company, asset or sector.
+      </p>
+    </div>
+
+    <div class="risk-box">
+      <h3>Risk-to-Reward Ratio</h3>
+      <p>
+        Compares the amount you plan to risk with the
+        potential reward of a trade.
+      </p>
+    </div>
+
+    <div class="risk-box">
+      <h3>Capital Protection</h3>
+      <p>
+        Avoid risking money needed for living expenses,
+        emergencies or essential obligations.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MTF -->
+
+<section>
+  <div class="container">
+
+    <span class="tag">MODULE 13</span>
+    <h2 class="section-title">Margin Trading Facility (MTF)</h2>
+
+    <p class="section-description">
+      MTF allows eligible investors to purchase certain
+      shares by paying part of the amount while the broker
+      funds the remaining amount under agreed terms.
+    </p>
+
+    <div class="example">
+      <h3>Illustrative Example</h3>
+
+      <p>Your own money = ₹10,000</p>
+      <p>Broker funding = ₹40,000</p>
+      <p>Total share purchase = ₹50,000</p>
+
+      <p>
+        If the share value increases by 10%, the position
+        becomes ₹55,000.
+      </p>
+
+      <p>
+        If it declines by 10%, the position becomes ₹45,000.
+      </p>
+    </div>
+
+    <div class="note">
+      MTF involves funding charges, margin requirements and
+      potential forced liquidation. Read the broker's terms
+      and understand the risks before using it.
+    </div>
+
+  </div>
+</section>
+
+<!-- PAPER TRADING -->
+
+<section class="dark-section">
+  <div class="container">
+
+    <span class="tag">MODULE 14</span>
+    <h2 class="section-title">Paper Trading</h2>
+
+    <p class="section-description">
+      Paper trading is a simulated trading activity using
+      virtual money instead of real capital.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Virtual Capital</h3>
+        <p>
+          Practise with simulated funds without placing
+          real-money trades.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Test Strategies</h3>
+        <p>
+          Practise entry, exit, stop loss and position
+          management rules.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Trading Journal</h3>
+        <p>
+          Record each simulated trade and review
+          the results.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="note">
+      Simulated results do not fully reflect real trading.
+      Real markets involve execution costs, liquidity,
+      emotional pressure and financial risk.
+    </div>
+
+  </div>
+</section>
+
+<!-- PSYCHOLOGY -->
+
+<section>
+  <div class="container">
+
+    <span class="tag">MODULE 15</span>
+    <h2 class="section-title">Trading Psychology</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Fear</h3>
+        <p>
+          Fear can cause premature exits or hesitation
+          when following a trading plan.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Greed</h3>
+        <p>
+          Greed can encourage excessive risk-taking
+          and unrealistic profit expectations.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>FOMO</h3>
+        <p>
+          Fear of Missing Out can lead to rushed
+          decisions without proper analysis.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Overtrading</h3>
+        <p>
+          Taking too many trades without a clear
+          reason or valid setup.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Discipline</h3>
+        <p>
+          Follow predefined rules and review
+          decisions objectively.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Patience</h3>
+        <p>
+          Wait for suitable opportunities rather
+          than forcing trades.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRADING JOURNAL -->
+
+<section class="intro">
+  <div class="container">
+
+    <span class="tag">MODULE 16</span>
+    <h2 class="section-title">Trading Journal</h2>
+
+    <p class="section-description">
+      A trading journal records decisions and outcomes
+      to help evaluate performance.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Stock</th>
+            <th>Entry</th>
+            <th>Exit</th>
+            <th>Quantity</th>
+            <th>Profit/Loss</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Example</td>
+            <td>ABC Ltd</td>
+            <td>₹100</td>
+            <td>₹110</td>
+            <td>10</td>
+            <td class="profit">+₹100</td>
+          </tr>
+
+          <tr>
+            <td>Example</td>
+            <td>XYZ Ltd</td>
+            <td>₹200</td>
+            <td>₹190</td>
+            <td>5</td>
+            <td class="loss">-₹50</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      The figures above are fictional examples for learning.
+    </div>
+
+  </div>
+</section>
+
+<!-- IPO -->
+
+<section>
+  <div class="container">
+
+    <span class="tag">MODULE 17</span>
+    <h2 class="section-title">Initial Public Offering (IPO)</h2>
+
+    <p>
+      An IPO is the process through which a company offers
+      its shares to the public for the first time.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Issue Price</h3>
+        <p>
+          The price at which shares are offered
+          in the IPO.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Lot Size</h3>
+        <p>
+          The minimum or specified quantity of shares
+          in an IPO application.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Allotment</h3>
+        <p>
+          The process of assigning shares to successful
+          IPO applicants.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Listing</h3>
+        <p>
+          When the company's shares begin trading
+          on a stock exchange.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Listing Gain or Loss</h3>
+        <p>
+          The difference between the issue price
+          and the market price after listing.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Oversubscription</h3>
+        <p>
+          When applications exceed the number
+          of shares available.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- MARKET TERMS -->
+
+<section id="glossary" class="dark-section">
+  <div class="container">
+
+    <span class="tag">MODULE 18</span>
+    <h2 class="section-title">Trading Glossary A–Z</h2>
+
+    <p class="section-description">
+      Important terms every market learner should understand.
+    </p>
+
+    <div class="glossary">
+
+      <div class="glossary-item"><strong>Ask Price</strong><br>Lowest price a seller is willing to accept.</div>
+      <div class="glossary-item"><strong>Bid Price</strong><br>Highest price a buyer is willing to pay.</div>
+      <div class="glossary-item"><strong>Brokerage</strong><br>Fee charged by a broker for its services.</div>
+      <div class="glossary-item"><strong>Capital</strong><br>Money available for investment or trading.</div>
+      <div class="glossary-item"><strong>Dividend</strong><br>Distribution of company profits to shareholders.</div>
+      <div class="glossary-item"><strong>Equity</strong><br>Ownership interest in a company.</div>
+      <div class="glossary-item"><strong>Expiry</strong><br>Date on which a derivative contract expires.</div>
+      <div class="glossary-item"><strong>Free Float</strong><br>Shares available for public trading.</div>
+      <div class="glossary-item"><strong>Gap Up</strong><br>Opening price above the previous close.</div>
+      <div class="glossary-item"><strong>Gap Down</strong><br>Opening price below the previous close.</div>
+      <div class="glossary-item"><strong>Hedge</strong><br>Position used to offset another financial risk.</div>
+      <div class="glossary-item"><strong>Index</strong><br>Measure of a selected group of securities.</div>
+      <div class="glossary-item"><strong>Liquidity</strong><br>How easily an asset can be traded.</div>
+      <div class="glossary-item"><strong>Leverage</strong><br>Using borrowed funds or exposure to increase position size.</div>
+      <div class="glossary-item"><strong>Market Cap</strong><br>Share price multiplied by outstanding shares.</div>
+      <div class="glossary-item"><strong>Margin</strong><br>Funds or collateral required for a position.</div>
+      <div class="glossary-item"><strong>OHLC</strong><br>Open, High, Low and Close prices.</div>
+      <div class="glossary-item"><strong>Portfolio</strong><br>Collection of investments held by an investor.</div>
+      <div class="glossary-item"><strong>Quote</strong><br>Displayed market price information.</div>
+      <div class="glossary-item"><strong>Resistance</strong><br>Potential selling-pressure price area.</div>
+      <div class="glossary-item"><strong>Settlement</strong><br>Completion of payment and securities delivery.</div>
+      <div class="glossary-item"><strong>Spread</strong><br>Difference between bid and ask prices.</div>
+      <div class="glossary-item"><strong>Volume</strong><br>Quantity traded during a period.</div>
+      <div class="glossary-item"><strong>Volatility</strong><br>Degree of price fluctuation.</div>
+      <div class="glossary-item"><strong>Yield</strong><br>Income return relative to an investment amount.</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING ROADMAP -->
+
+<section>
+  <div class="container">
+
+    <span class="tag">STUDENT ROADMAP</span>
+    <h2 class="section-title">A Structured Learning Path</h2>
+
+    <p class="section-description">
+      Learn in sequence. Build knowledge before moving
+      to more complex instruments.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Level 1 – Foundation</h3>
+        <p>
+          Stock market, shares, exchanges, Demat accounts,
+          trading accounts and market terminology.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Level 2 – Market Knowledge</h3>
+        <p>
+          Markets, instruments, trading styles,
+          order types and transaction costs.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Level 3 – Analysis</h3>
+        <p>
+          Charts, candlesticks, support, resistance,
+          indicators and company financials.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Level 4 – Risk Management</h3>
+        <p>
+          Position sizing, stop loss, diversification,
+          risk-reward and trading psychology.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Level 5 – Practice</h3>
+        <p>
+          Paper trading, strategy testing,
+          trade records and performance review.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Level 6 – Advanced Learning</h3>
+        <p>
+          Derivatives, futures, options, hedging,
+          margin and advanced market concepts.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+
+<section class="intro">
+  <div class="container">
+
+    <span class="tag">FURTHER LEARNING</span>
+    <h2 class="section-title">Official Learning Resources</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>SEBI Investor</h3>
+        <p>
+          Investor education, awareness and information
+          about securities markets.
+        </p>
+        <a href="https://investor.sebi.gov.in/"
+           target="_blank" rel="noopener">
+          Visit SEBI Investor →
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>NSE India</h3>
+        <p>
+          Exchange information, market data,
+          products and educational material.
+        </p>
+        <a href="https://www.nseindia.com/"
+           target="_blank" rel="noopener">
+          Visit NSE →
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>NISM</h3>
+        <p>
+          Securities market education,
+          certifications and learning material.
+        </p>
+        <a href="https://www.nism.ac.in/"
+           target="_blank" rel="noopener">
+          Visit NISM →
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>Zerodha Varsity</h3>
+        <p>
+          Free educational modules covering
+          stock markets and trading concepts.
+        </p>
+        <a href="https://zerodha.com/varsity/"
+           target="_blank" rel="noopener">
+          Visit Varsity →
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>TradingView</h3>
+        <p>
+          Charts and market analysis tools.
+          Paper trading features are available.
+        </p>
+        <a href="https://www.tradingview.com/"
+           target="_blank" rel="noopener">
+          Visit TradingView →
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>BSE India</h3>
+        <p>
+          Exchange information, listed companies
+          and market education.
+        </p>
+        <a href="https://www.bseindia.com/"
+           target="_blank" rel="noopener">
+          Visit BSE →
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL BANNER -->
+
+<section>
+  <div class="container">
+    <div class="image-banner">
+      <div>
+        <h2 style="font-size:34px">Knowledge Before Trading.</h2>
+        <p>
+          Understand the market. Practise your process.
+          Manage your risk.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h2>TRADE<span style="color:#d6a84f">ACADEMY</span></h2>
+
+    <p>
+      A learning resource for financial markets,
+      trading concepts and investment education.
+    </p>
+
+    <p>
+      Educational content only. Not investment advice,
+      stock recommendations or a promise of returns.
+    </p>
+
+    <p>
+      Market information, rules, products, fees and
+      regulations can change. Verify current details
+      with official sources.
+    </p>
+
+    <p style="margin-top:25px">
+      © 2026 TradeAcademy. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
